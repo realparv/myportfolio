@@ -1,64 +1,56 @@
 import { motion } from 'framer-motion';
-
-const skills = [
-    { name: 'Java', level: 'Intermediate' },
-    { name: 'Spring Boot', level: 'Intermediate' },
-    { name: 'Microservices', level: 'Intermediate' },
-    { name: 'React.js', level: 'Advanced' },
-    { name: 'TypeScript', level: 'Advanced' },
-    { name: 'PostgreSQL', level: 'Advanced' },
-    { name: 'MongoDB', level: 'Intermediate' },
-    { name: 'Docker', level: 'Intermediate' },
-    { name: 'AWS', level: 'Intermediate' },
-    { name: 'Kafka', level: 'Intermediate' },
-    { name: 'Redis', level: 'Intermediate' },
-    { name: 'Git', level: 'Advanced' },
-];
+import { skillCategories } from '@/data/portfolioData';
 
 const TechStack = () => {
-    return (
-        <section className="py-24 relative" id="skills">
-            <div className="container mx-auto px-4 relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-purple-300 mb-4 hover:hue-rotate-90 transition-all duration-500 cursor-default">
-                        Tech Arsenal
-                    </h2>
-                    <p className="text-gray-400 text-lg">Tools I use to create magic.</p>
-                </motion.div>
+  return (
+    <section id="skills" className="py-20 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-12">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+            Technical Skills
+          </h2>
+          <h3 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Technologies & Engineering Capabilities
+          </h3>
+          <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            Organized across backend systems, AI engineering, cloud infrastructure, and full-stack delivery.
+          </p>
+        </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                    {skills.map((skill, index) => (
-                        <motion.div
-                            key={skill.name}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.05 }}
-                            whileHover={{
-                                scale: 1.05,
-                                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                                borderColor: "rgba(255, 255, 255, 0.4)"
-                            }}
-                            className="group p-6 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 flex flex-col items-cnter justify-center text-center cursor-default"
-                        >
-                            <h3 className="text-xl font-semibold text-gray-200 group-hover:text-white transition-colors">
-                                {skill.name}
-                            </h3>
-                            <div className="w-8 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-3 opacity-50 group-hover:opacity-100 transition-opacity mx-auto"></div>
-                            <p className="text-xs text-gray-500 mt-2 opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0">
-                                {skill.level}
-                            </p>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillCategories.map((category, index) => (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
+              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 flex flex-col justify-between"
+            >
+              <div>
+                <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">
+                  {category.title}
+                </h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+                  {category.description}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default TechStack;

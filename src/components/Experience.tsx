@@ -1,90 +1,114 @@
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar } from 'lucide-react';
-
-const experiences = [
-    {
-        role: 'Software Engineer',
-        company: 'Samin Tekmindz India Pvt. Ltd.',
-        period: 'February 2023 – Present',
-        description: [
-            'Developed scalable backend services using Spring Boot.',
-            'Built dynamic and reusable React.js frontend components.',
-            'Designed and optimized secure REST APIs.',
-            'Implemented Kafka-based event streaming.',
-            'Reduced API response time by ~25%.',
-            'Improved database performance via indexing and query optimization.',
-            'Containerized services using Docker.',
-            'Participated in Agile development and code reviews.'
-        ]
-    },
-    {
-        role: 'Intern',
-        company: 'Brahmashira Astra Bharat Pvt. Ltd.',
-        period: 'September 2022 – October 2022',
-        description: [
-            'Assisted in developing defense software modules.',
-            'Worked on documentation and SDLC processes.',
-            'Gained hands-on experience in enterprise-level systems.'
-        ]
-    }
-];
+import { Briefcase, Calendar, Activity } from 'lucide-react';
+import { experiences } from '@/data/portfolioData';
 
 const Experience = () => {
-    return (
-        <section className="py-24 relative" id="experience">
-            <div className="container mx-auto px-4 z-10 relative">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-purple-300 mb-4 hover:hue-rotate-90 transition-all duration-500 cursor-default">
-                        Professional Experience
-                    </h2>
-                    <p className="text-gray-400 text-lg">My journey in the tech industry.</p>
-                </motion.div>
+  return (
+    <section id="experience" className="py-20 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-12">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+            Experience
+          </h2>
+          <h3 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Professional Experience
+          </h3>
+          <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            Building production backend systems, microservices, and observability platforms.
+          </p>
+        </div>
 
-                <div className="max-w-4xl mx-auto space-y-8">
-                    {experiences.map((exp, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.2 }}
-                            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors group"
-                        >
-                            <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                                        {exp.role}
-                                    </h3>
-                                    <div className="flex items-center text-blue-400 mt-2 font-medium">
-                                        <Briefcase size={18} className="mr-2" />
-                                        {exp.company}
-                                    </div>
-                                </div>
-                                <div className="flex items-center text-gray-400 mt-4 md:mt-0 text-sm">
-                                    <Calendar size={16} className="mr-2" />
-                                    {exp.period}
-                                </div>
-                            </div>
-
-                            <ul className="space-y-2">
-                                {exp.description.map((item, i) => (
-                                    <li key={i} className="flex items-start text-gray-300">
-                                        <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
+        <div className="space-y-8">
+          {experiences.map((exp, index) => (
+            <motion.article
+              key={`${exp.company}-${exp.role}`}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 sm:p-8"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h4 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">{exp.role}</h4>
+                    {exp.isCurrent && (
+                      <span className="px-2.5 py-0.5 text-xs font-medium rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                        Current
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-medium mt-1">
+                    <Briefcase size={16} />
+                    <span>{exp.company}</span>
+                  </div>
                 </div>
-            </div>
-        </section>
-    );
+                <div className="flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 font-mono">
+                  <Calendar size={14} />
+                  <span>{exp.period}</span>
+                </div>
+              </div>
+
+              <ul className="space-y-2.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
+                {exp.description.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {exp.featuredWork && (
+                <div className="mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+                  <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                      <Activity size={14} />
+                      <span>Featured Work at {exp.company}</span>
+                    </div>
+                    <h5 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                      {exp.featuredWork.title}
+                    </h5>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1 mb-5">
+                      {exp.featuredWork.subtitle}
+                    </p>
+
+                    <div className="grid md:grid-cols-2 gap-6 mb-5">
+                      {exp.featuredWork.pillars.map((pillar) => (
+                        <div key={pillar.name} className="space-y-2">
+                          <h6 className="text-sm font-semibold text-zinc-900 dark:text-zinc-200">
+                            {pillar.name}
+                          </h6>
+                          <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                            {pillar.points.map((pt, idx) => (
+                              <li key={idx} className="flex items-start gap-2">
+                                <span className="text-indigo-500 mt-0.5">•</span>
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {exp.featuredWork.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 text-xs font-mono rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Experience;

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parvportfolio-parv.vercel.app/sitemap.xml

@@ -1,58 +1,80 @@
 import { motion } from 'framer-motion';
-import ProfileImg from '../assets/Profile.png';
+import { Server, BrainCircuit, Cloud, Layers } from 'lucide-react';
+
+const highlights = [
+  {
+    icon: Server,
+    title: 'Backend & Microservices',
+    description:
+      'Architecting high-performance REST APIs and distributed services using Java, Spring Boot, Python, and FastAPI.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'AI & LLM Integration',
+    description:
+      'Building Retrieval-Augmented Generation (RAG) pipelines, semantic search, and vector database integrations.',
+  },
+  {
+    icon: Cloud,
+    title: 'Cloud & Observability',
+    description:
+      'Deploying and monitoring production workloads on AWS with Prometheus, Grafana, Docker, and CI/CD.',
+  },
+  {
+    icon: Layers,
+    title: 'Full-Stack & Product',
+    description:
+      'Delivering end-to-end applications with React.js and TypeScript, from system design to independent product launches.',
+  },
+];
 
 const About = () => {
-    return (
-        <section className="py-24 relative" id="about">
-            <div className="container mx-auto px-4">
-                <div className="flex flex-col md:flex-row items-center gap-16 backdrop-blur-sm bg-white/5 border border-white/10 p-8 md:p-12 rounded-[2.5rem]">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="md:w-1/2"
-                    >
-                        <div className="relative group">
-                            <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-[2rem] blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
-                            <img
-                                src={ProfileImg}
-                                alt="Profile"
-                                className="relative rounded-[2rem] shadow-2xl w-full max-w-md mx-auto z-10 border border-white/10"
-                            />
-                        </div>
-                    </motion.div>
+  return (
+    <section id="about" className="py-20 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="grid lg:grid-cols-12 gap-12 items-start"
+        >
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+              About Me
+            </h2>
+            <h3 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Backend-first engineer with full-stack & AI depth.
+            </h3>
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              I am a Software Engineer with approximately 4 years of experience building scalable backend systems,
+              microservices, high-performance REST APIs, and modern web applications.
+            </p>
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              My work spans the complete software development lifecycle—from system architecture, database design,
+              and API development to AWS deployment, Prometheus/Grafana observability, debugging, and performance
+              optimization. Alongside enterprise engineering, I independently design, build, and ship web products.
+            </p>
+          </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="md:w-1/2"
-                    >
-                        <h2 className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-purple-300 hover:hue-rotate-90 transition-all duration-500 cursor-default">
-                            About Me
-                        </h2>
-                        <p className="text-gray-300 text-lg leading-relaxed mb-6 font-light">
-                            I am a Java Full Stack Developer with 3+ years of experience building scalable, secure, and high-performance web applications. I specialize in Spring Boot microservices, REST API development, and modern frontend development using React and TypeScript.
-                        </p>
-                        <p className="text-gray-300 text-lg leading-relaxed mb-6 font-light">
-                            I focus on writing clean, maintainable code and designing systems that scale efficiently. My experience includes database optimization, event-driven architecture using Kafka, Docker containerization, and cloud deployments on AWS.
-                        </p>
-
-                        <div className="flex space-x-12 mt-10">
-                            <div className="text-center">
-                                <h3 className="text-4xl font-bold text-white mb-2">3+</h3>
-                                <p className="text-blue-300 text-sm uppercase tracking-wider font-semibold">Years Exp.</p>
-                            </div>
-                            <div className="text-center">
-                                <h3 className="text-4xl font-bold text-white mb-2">10+</h3>
-                                <p className="text-purple-300 text-sm uppercase tracking-wider font-semibold">Projects</p>
-                            </div>
-                        </div>
-                    </motion.div>
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            {highlights.map((item) => (
+              <div
+                key={item.title}
+                className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                  <item.icon size={18} />
                 </div>
-            </div>
-        </section>
-    );
+                <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 mb-1.5">{item.title}</h4>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
 };
 
 export default About;

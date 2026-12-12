@@ -1,21 +1,27 @@
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import TechStack from '@/components/TechStack';
 import Experience from '@/components/Experience';
+import ArchitectureShowcase from '@/components/ArchitectureShowcase';
+import TechStack from '@/components/TechStack';
 import Projects from '@/components/Projects';
+import Products from '@/components/Products';
+import ResumeSection from '@/components/ResumeSection';
 import Contact from '@/components/Contact';
 
 const Home = () => {
-    return (
-        <div className="bg-black min-h-screen text-white">
-            <Hero />
-            <TechStack />
-            <About />
-            <Experience />
-            <Projects />
-            <Contact />
-        </div>
-    );
+  return (
+    <>
+      <Hero />
+      <About />
+      <Experience />
+      <ArchitectureShowcase />
+      <TechStack />
+      <Projects />
+      <Products />
+      <ResumeSection />
+      <Contact />
+    </>
+  );
 };
 
 export default Home;

@@ -1,117 +1,176 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Download, Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { personalInfo } from '@/data/portfolioData';
 
 const Hero = () => {
-    const [text, setText] = useState('');
-    const [isDeleting, setIsDeleting] = useState(false);
-    const [loopNum, setLoopNum] = useState(0);
-    const [delta, setDelta] = useState(300 - Math.random() * 100);
-    const toRotate = ["Hello", "Namaste", "Bonjour", "Hola", "Guten Tag"];
-    const period = 2000;
-
-    useEffect(() => {
-        let ticker = setInterval(() => {
-            tick();
-        }, delta);
-
-        return () => { clearInterval(ticker) };
-    }, [text]);
-
-    const tick = () => {
-        let i = loopNum % toRotate.length;
-        let fullText = toRotate[i];
-        let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
-
-        setText(updatedText);
-
-        if (isDeleting) {
-            setDelta(prevDelta => prevDelta / 1.5); // Speed up deleting
-        }
-
-        if (!isDeleting && updatedText === fullText) {
-            setIsDeleting(true);
-            setDelta(period); // Wait before deleting
-        } else if (isDeleting && updatedText === '') {
-            setIsDeleting(false);
-            setLoopNum(loopNum + 1);
-            setDelta(500); // Wait bit before typing next word
-        } else {
-            // Randomize typing speed for realism
-            setDelta(Math.random() * 100 + 50);
-        }
-    }
-
-    return (
-        <section className="min-h-[90vh] flex items-center justify-center relative overflow-hidden" id="home">
-            {/* Decorative Elements */}
-            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/30 rounded-full blur-[100px] animate-pulse"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500/30 rounded-full blur-[100px] animate-pulse delay-700"></div>
-
-            <div className="container mx-auto px-4 z-10 text-center relative">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="p-6 md:p-12 rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl shadow-black/50 max-w-4xl mx-auto"
-                >
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2, duration: 0.6 }}
-                    >
-                        <h2 className="text-base md:text-xl font-medium text-blue-300 mb-4 tracking-wider uppercase h-[30px] flex items-center">
-                            {text}<span className="inline-block w-3 h-5 md:h-6 bg-blue-400 ml-1 animate-pulse shadow-[0_0_10px_rgba(96,165,250,0.8)]"></span>, I'm
-                        </h2>
-                        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-gray-400">
-                                Parv Sharma
-                            </span>
-                        </h1>
-                        <p className="text-base md:text-2xl text-gray-300 max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed font-light">
-                            <span className="text-white font-normal">Java Full Stack Developer</span> based in <span className="text-blue-300">Noida, India</span>. Specializing in scalable microservices and modern frontends.
-                        </p>
-                    </motion.div>
-
-                    <div className="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
-                        <a
-                            href="#projects"
-                            className="group px-8 py-3 bg-white text-black rounded-full font-semibold text-lg hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all flex items-center"
-                        >
-                            View Work
-                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                        </a>
-                        <a
-                            href="#contact"
-                            className="px-8 py-3 rounded-full font-semibold text-lg border border-white/20 hover:bg-white/10 transition-all backdrop-blur-sm"
-                        >
-                            Contact Me
-                        </a>
-                    </div>
-
-                    <div className="flex justify-center space-x-8 pt-8 border-t border-white/10">
-                        {[
-                            { icon: Github, href: "https://github.com/realparv" },
-                            { icon: Linkedin, href: "https://www.linkedin.com/in/realparv/" },
-                            { icon: Mail, href: "mailto:officialparvsharma@gmail.com" }
-                        ].map((item, index) => (
-                            <motion.a
-                                key={index}
-                                href={item.href}
-                                target={item.href.startsWith('http') ? "_blank" : undefined}
-                                rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined}
-                                whileHover={{ scale: 1.2, rotate: 5 }}
-                                whileTap={{ scale: 0.9 }}
-                                className="text-gray-400 hover:text-white transition-colors p-2"
-                            >
-                                <item.icon size={24} />
-                            </motion.a>
-                        ))}
-                    </div>
-                </motion.div>
+  return (
+    <section id="home" className="pt-16 pb-20 md:pt-24 md:pb-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Typographic Identity */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7 space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              {personalInfo.availability}
             </div>
-        </section>
-    );
+
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                {personalInfo.name}
+              </h1>
+              <p className="text-lg sm:text-xl font-semibold text-indigo-600 dark:text-indigo-400 font-mono">
+                {personalInfo.title}
+              </p>
+            </div>
+
+            <p className="text-xl sm:text-2xl font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
+              "{personalInfo.tagline}"
+            </p>
+
+            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+              {personalInfo.supportingDescription}
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+              >
+                View Projects
+                <ArrowRight size={16} />
+              </a>
+              <a
+                href="#resume"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              >
+                Contact Me
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-5 pt-4 border-t border-zinc-200 dark:border-zinc-800/80">
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                <Linkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                <Github size={16} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                <Mail size={16} />
+                <span>Email</span>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: Clean Engineering Profile Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 shadow-sm overflow-hidden hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-colors">
+              <div className="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900">
+                <div className="flex items-center gap-2">
+                  <Terminal size={14} className="text-indigo-500" />
+                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                    parv-sharma.config.ts
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Ready to collaborate
+                  </span>
+                </div>
+              </div>
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  hidden: {},
+                  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } },
+                }}
+                className="p-5 font-mono text-xs sm:text-sm space-y-2.5 text-zinc-700 dark:text-zinc-300 leading-relaxed"
+              >
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }}>
+                  <span className="text-indigo-600 dark:text-indigo-400">const</span>{' '}
+                  <span className="text-zinc-900 dark:text-zinc-100">engineer</span> = {'{'}
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  role: <span className="text-emerald-600 dark:text-emerald-400">'Backend & AI Engineer'</span>,
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  experience: <span className="text-amber-600 dark:text-amber-400">'~4 years'</span>,
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  coreStack: [
+                  <span className="text-emerald-600 dark:text-emerald-400">'Java'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'Spring Boot'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'Python'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'FastAPI'</span>],
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  aiSystems: [
+                  <span className="text-emerald-600 dark:text-emerald-400">'LLMs'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'RAG'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'Vector DBs'</span>],
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  cloudAndObs: [
+                  <span className="text-emerald-600 dark:text-emerald-400">'AWS'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'Prometheus'</span>,{' '}
+                  <span className="text-emerald-600 dark:text-emerald-400">'Grafana'</span>],
+                </motion.div>
+                <motion.div variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }} className="pl-4">
+                  location: <span className="text-emerald-600 dark:text-emerald-400">'{personalInfo.location}'</span>
+                </motion.div>
+                <motion.div
+                  variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0 } }}
+                  className="flex items-center gap-1"
+                >
+                  <span>{'}'};</span>
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    className="inline-block w-2 h-4 bg-indigo-500 rounded-[1px]"
+                  />
+                </motion.div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Hero;
